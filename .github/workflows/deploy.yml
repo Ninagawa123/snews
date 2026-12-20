@@ -54,3 +54,12 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # GitHubは60日間コミットがないとscheduleワークフローを自動無効化するため、
+  # API経由でこのワークフローを再有効化して定期実行を維持する（コミットは発生しない）
+  keepalive:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - uses: gautamkrishnar/keepalive-workflow@v2
